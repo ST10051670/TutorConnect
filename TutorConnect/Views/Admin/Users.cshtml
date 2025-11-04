@@ -1,0 +1,136 @@
+﻿@model TutorConnect.Models.UsersViewModel
+
+@{
+    ViewData["Title"] = "Users";
+}
+
+<h2 class="mb-4">Users</h2>
+
+<ul class="nav nav-tabs mb-3" id="userTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="tutors-tab" data-bs-toggle="tab" data-bs-target="#tutors" type="button" role="tab">Tutors</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="students-tab" data-bs-toggle="tab" data-bs-target="#students" type="button" role="tab">Students</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="admins-tab" data-bs-toggle="tab" data-bs-target="#admins" type="button" role="tab">Admins</button>
+    </li>
+</ul>
+
+<div class="tab-content" id="userTabsContent">
+     <!-- Tutors -->
+    <div class="tab-pane fade show active" id="tutors" role="tabpanel">
+        @if (!Model.Tutors.Any())
+        {
+            <div class="alert alert-info">No tutors found.</div>
+        }
+        else
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Tutor ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone Number</th>
+                        <th>Qualification</th>
+                        <th>Expertise</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var tutor in Model.Tutors)
+                    {
+                        <tr>
+                            <td>@tutor.UserId</td>
+                            <td>@tutor.Name @tutor.Surname</td>
+                            <td>@tutor.Email</td>
+                            <td>@tutor.PhoneNumber</td>
+                            <td>@tutor.Qualifications</td>
+                            <td>@tutor.Expertise</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+
+
+    <!-- Students -->
+    <div class="tab-pane fade" id="students" role="tabpanel">
+        @if (!Model.Students.Any())
+        {
+            <div class="alert alert-info">No students found.</div>
+        }
+        else
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model.Students)
+                    {
+                        <tr>
+                            <td>@student.UserId</td>
+                            <td>@student.Name @student.Surname</td>
+                            <td>@student.Email</td>
+                            <td>@student.PhoneNumber</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+
+
+    <!-- Admins -->
+    <div class="tab-pane fade" id="admins" role="tabpanel">
+        @if (!Model.Admins.Any())
+        {
+            <div class="alert alert-info">No admins found.</div>
+        }
+        else
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Admin ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var admin in Model.Admins)
+                    {
+                        <tr>
+                            <td>@admin.UserId</td>
+                            <td>@admin.Name @admin.Surname</td>
+                            <td>@admin.Email</td>
+                            <td>@admin.PhoneNumber</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var triggerTabList = [].slice.call(document.querySelectorAll('#userTabs button'))
+        triggerTabList.forEach(function (triggerEl) {
+            var tabTrigger = new bootstrap.Tab(triggerEl)
+            triggerEl.addEventListener('click', function (event) {
+                event.preventDefault()
+                tabTrigger.show()
+            })
+        })
+    </script>
+}

@@ -1,0 +1,66 @@
+﻿@model TutorConnect.Models.UsersViewModel
+@{
+    ViewData["Title"] = "Tutor Rates";
+}
+
+<h2 class="mb-4">Manage Tutor Rates</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+@if (!Model.Tutors.Any())
+{
+    <div class="alert alert-info">No tutors found.</div>
+}
+else
+{
+    <form asp-action="UpdateRates" method="post">
+        <!-- Button moved to top left -->
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Save Rates</button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Tutor ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Qualification</th>
+                        <th>Expertise</th>
+                        <th>One-on-One Rate (R)</th>
+                        <th>Group Rate (R)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.Tutors.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                <input type="hidden" name="Tutors[@i].UserId" value="@Model.Tutors[i].UserId" />
+                                @Model.Tutors[i].UserId
+                            </td>
+                            <td>@Model.Tutors[i].Name @Model.Tutors[i].Surname</td>
+                            <td>@Model.Tutors[i].Email</td>
+                            <td>@Model.Tutors[i].Qualifications</td>
+                            <td>@Model.Tutors[i].Expertise</td>
+                            <td>
+                                <input type="number" name="Tutors[@i].OneOnOneHourlyRate"
+                                       value="@Model.Tutors[i].OneOnOneHourlyRate"
+                                       min="0" step="0.01" class="form-control" />
+                            </td>
+                            <td>
+                                <input type="number" name="Tutors[@i].GroupHourlyRate"
+                                       value="@Model.Tutors[i].GroupHourlyRate"
+                                       min="0" step="0.01" class="form-control" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </form>
+}

@@ -1,0 +1,149 @@
+﻿@model TutorConnect.Models.AdminDashboardViewModel
+@{
+    ViewBag.Title = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Admin Dashboard Overview</h2>
+
+    <!-- Overview Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Students</h5>
+                    <h3>@Model.TotalStudents</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Tutors</h5>
+                    <h3>@Model.TotalTutors</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Sessions Today</h5>
+                    <h3>@Model.SessionsToday</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Revenue Today</h5>
+                    <h3>R @Model.RevenueToday.ToString("F2")</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Date Picker -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <label>Select Date to View Sessions:</label>
+            <input type="date" class="form-control" value="@Model.SelectedDate.ToString("yyyy-MM-dd")"
+                   onchange="location.href='@Url.Action("Dashboard", "Admin")?date=' + this.value" />
+        </div>
+    </div>
+
+    <!-- Sessions Table -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Sessions Overview (@Model.SelectedDate.ToString("dd MMM yyyy"))</h5>
+                </div>
+                <div class="card-body table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Student</th>
+                                <th>Tutor</th>
+                                <th>Status</th>
+                                <th>Fee</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var session in Model.SessionsForDate)
+                            {
+                                string statusText;
+                                string statusClass;
+
+                                if (session.Status == "Cancelled")
+                                {
+                                    statusText = "Cancelled";
+                                    statusClass = "text-danger fw-bold";
+                                }
+                                else if (session.Status == "Pending")
+                                {
+                                    statusText = "Pending";
+                                    statusClass = "text-warning fw-bold";
+                                }
+                                else // Completed
+                                {
+                                    statusText = "Completed";
+                                    statusClass = "text-success fw-bold";
+                                }
+
+                                <tr>
+                                    <td>@session.Time.ToString("dd MMM yyyy")</td>
+                                    <td>@session.StudentName</td>
+                                    <td>@session.TutorName</td>
+                                    <td class="@statusClass">@statusText</td>
+                                    <td>R @session.Fee.ToString("F2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <br />
+    <br />
+
+    <!-- Tutors Table -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Tutors Overview</h5>
+                </div>
+                <div class="card-body table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Logged Hours</th>
+                                <th>Revenue</th>
+                                <th>Sessions Booked</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var tutor in Model.TutorStats)
+                            {
+                                <tr>
+                                    <td>@tutor.Name</td>
+                                    <td>@tutor.Email</td>
+                                    <td>@tutor.LoggedHours</td>
+                                    <td>R @tutor.Revenue.ToString("F2")</td>
+                                    <td>@tutor.SessionsBooked</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

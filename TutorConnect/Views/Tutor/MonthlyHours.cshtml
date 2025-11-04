@@ -1,0 +1,76 @@
+﻿@model List<TutorConnect.Models.MonthlyBookingViewModel>
+
+<h2 class="mb-4">Monthly Hours Overview</h2>
+
+@{
+    var sessionsToShow = Model ?? new List<TutorConnect.Models.MonthlyBookingViewModel>();
+    var totalHours = ViewBag.TotalHours ?? 0;
+    var totalEarnings = ViewBag.TotalEarnings ?? 0;
+}
+
+@if (!sessionsToShow.Any())
+{
+    <div class="alert alert-info">No bookings found for this month.</div>
+}
+else
+{
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Hours Worked</h5>
+                    <p class="card-text display-6">@totalHours</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Earnings</h5>
+                    <p class="card-text display-6">R @totalEarnings</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-hover table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Student</th>
+                <th>Email</th>
+                <th>Day</th>
+                <th>Date</th>
+                <th>Start Hour</th>
+                <th>End Hour</th>
+                <th>Hours Worked</th>
+                <th>Amount Earned</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in sessionsToShow)
+            {
+                var booking = item.Booking;
+                var student = item.Student;
+                <tr>
+                    <td>@student?.Name @student?.Surname</td>
+                    <td>@student?.Email</td>
+                    <td>@booking.Day</td>
+                    <td>@booking.BookingDate.ToLocalTime().ToString("dd/MM/yyyy")</td>
+                    <td>@booking.Hour:00</td>
+                    <td>@booking.EndHour:00</td>
+                    <td>@(booking.HoursWorked.HasValue? booking.HoursWorked.Value.ToString("0.##") : "-")</td>
+                    <td>@(booking.AmountEarned.HasValue ? "R " + booking.AmountEarned.Value.ToString("0.##") : "-")</td>
+                    <td class="@(
+                        booking.IsCancelled ? "text-danger fw-bold" :
+                        booking.IsCompleted ? "text-success fw-bold" :
+                        "text-warning fw-bold")">
+                @(booking.IsCancelled ? "Cancelled" :
+                booking.IsCompleted ? "Completed" :
+                "Upcoming")
+            </td>
+        </tr>
+                }
+        </tbody>
+    </table>
+}

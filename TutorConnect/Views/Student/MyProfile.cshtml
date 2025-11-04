@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "My Profile";
+    var profileImage = !string.IsNullOrEmpty(ViewBag.ProfileImage as string)
+                        ? ViewBag.ProfileImage
+                        : Url.Content("~/images/Generic_PlaceHolder.jpg");
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">My Profile</h2>
+
+    <div class="row g-4">
+        <!-- Profile Image & Upload -->
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center p-3">
+                <img id="cropperImage" src="@profileImage"
+                     class="rounded-circle mb-3" style="width:200px; height:200px; object-fit:cover;" />
+
+                <form id="profileImageForm">
+                    <input type="file" id="profileImage" accept="image/*" class="form-control mb-2" />
+                    <button type="submit" class="btn btn-primary w-100">Save</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Personal Info -->
+        <div class="col-md-8">
+            <div class="card shadow-sm p-4">
+                <h5 class="card-title mb-3">Personal Information</h5>
+                <div class="mb-2">
+                    <strong>Name:</strong> @ViewBag.StudentProfile?.Name @ViewBag.StudentProfile?.Surname
+                </div>
+                <div class="mb-2">
+                    <strong>Email:</strong> @ViewBag.StudentProfile?.Email
+                </div>
+                <div class="mb-2">
+                    <strong>Phone:</strong> @ViewBag.StudentProfile?.PhoneNumber
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+<script>
+    let cropper;
+
+    document.getElementById('profileImage').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (event) {
+            const img = document.getElementById('cropperImage');
+            img.src = event.target.result;
+
+            if (cropper) cropper.destroy();
+            cropper = new Cropper(img, {
+                aspectRatio: 1,
+                viewMode: 1,
+                autoCropArea: 1,
+                minCropBoxWidth: 200,
+                minCropBoxHeight: 200
+            });
+        };
+        reader.readAsDataURL(file);
+    });
+
+    document.getElementById('profileImageForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!cropper) return;
+
+        const canvas = cropper.getCroppedCanvas({
+            width: 600,
+            height: 600
+        });
+
+        const base64Image = canvas.toDataURL('image/png');
+
+        $.ajax({
+            url: '@Url.Action("UploadProfileImage", "Student")',
+            type: 'POST',
+            data: { CroppedImageBase64: base64Image },
+            success: function () {
+                $('.navbar-avatar').attr('src', base64Image);
+                alert('Profile image updated!');
+            },
+            error: function () {
+                alert('Failed to update profile image.');
+            }
+        });
+    });
+</script>

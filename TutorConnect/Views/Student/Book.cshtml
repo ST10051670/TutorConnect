@@ -1,0 +1,160 @@
+﻿@model List<TutorConnect.Models.TutorDisplayView>
+
+@{
+    ViewBag.Title = "Book Tutors";
+}
+
+<h2>Available Tutors</h2>
+
+<!-- Search bar -->
+<input type="text" id="tutorSearch" placeholder="Search by name or expertise..." class="search-input" />
+
+@if (!Model.Any())
+{
+    <p>No tutors are currently available.</p>
+}
+else
+{
+    <div class="tutor-grid" id="tutorGrid">
+        @foreach (var tutorDisplay in Model)
+        {
+            var tutor = tutorDisplay.Register;
+            var profile = tutorDisplay.Profile;
+
+            <a href="@Url.Action("Details", "Student", new { userId = tutor.UserId })" class="tutor-card-link" data-name="@tutor.Name @tutor.Surname" data-expertise="@tutor.Expertise">
+                <div class="tutor-card">
+                    <!-- Tutor photo -->
+                    <div class="tutor-image-container">
+                        <img src="@(string.IsNullOrEmpty(profile?.ProfileImageBase64)
+                                                                   ? Url.Content("~/images/Generic_PlaceHolder.jpg")
+                                                                   : $"data:image/png;base64,{profile.ProfileImageBase64}")"
+                     alt="@tutor.Name"
+                     class="tutor-photo" />
+            </div>
+
+                    <!-- Tutor details -->
+                    <div class="tutor-details">
+                        <h3>@tutor.Name @tutor.Surname</h3>
+                        <p class="expertise">@tutor.Expertise</p>
+                @if (profile != null)
+                        {
+                            <p class="price">One-on-One Rate: R @profile.OneOnOneHourlyRate / hr</p>
+                        }
+                    </div>
+                </div>
+            </a>
+        }
+    </div>
+}
+
+<style>
+    .search-input {
+        width: 100%;
+        max-width: 400px;
+        padding: 10px 15px;
+        margin-bottom: 20px;
+        font-size: 1rem;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+    /* Grid layout */
+    .tutor-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin-top: 20px;
+    }
+
+    /* Card styles */
+    .tutor-card-link {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .tutor-card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: transform 0.3s, box-shadow 0.3s;
+        background-color: #fff;
+    }
+
+        .tutor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+    /* Image container */
+    .tutor-image-container {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+        background-color: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .tutor-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* keeps aspect ratio while filling container */
+        object-position: top center; /* show top of the image (head + shoulders) */
+        border-bottom: 1px solid #e0e0e0;
+        transition: transform 0.3s;
+    }
+
+    .tutor-card:hover .tutor-photo {
+        transform: scale(1.05); /* subtle zoom effect on hover */
+    }
+
+    .tutor-details {
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+        .tutor-details h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #222;
+        }
+
+        .tutor-details .expertise {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .tutor-details .price {
+            font-weight: bold;
+            color: #007bff;
+            font-size: 1.1rem;
+        }
+
+    @@media (max-width: 768px) {
+        .tutor-image-container {
+            height: 160px;
+        }
+    }
+</style>
+
+<script>
+    const searchInput = document.getElementById('tutorSearch');
+    const tutorCards = document.querySelectorAll('.tutor-card-link');
+
+    searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase();
+
+        tutorCards.forEach(card => {
+            const name = card.dataset.name.toLowerCase();
+            const expertise = card.dataset.expertise.toLowerCase();
+
+            card.style.display = (name.includes(query) || expertise.includes(query)) ? 'block' : 'none';
+        });
+    });
+</script>

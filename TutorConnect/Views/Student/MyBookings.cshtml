@@ -1,0 +1,137 @@
+﻿@model TutorConnect.Models.MyBookingsViewModel
+
+@{
+    ViewData["Title"] = "My Bookings";
+
+
+    var today = DateTime.Now.Date;
+
+    var upcomingBookings = Model.UpcomingBookings
+        .Where(x => !x.Booking.IsCancelled && !x.Booking.IsCompleted)
+        .ToList();
+
+    var pastBookings = Model.PastBookings
+        .Where(x => x.Booking.IsCancelled || x.Booking.IsCompleted)
+        .ToList();
+}
+
+<h2 class="mb-4">My Bookings</h2>
+
+<ul class="nav nav-tabs mb-3" id="bookingTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="upcoming-tab" data-bs-toggle="tab" data-bs-target="#upcoming" type="button" role="tab">Upcoming</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="past-tab" data-bs-toggle="tab" data-bs-target="#past" type="button" role="tab">Past</button>
+    </li>
+</ul>
+
+<div class="tab-content" id="bookingTabsContent">
+
+    <!-- Upcoming Bookings -->
+    <div class="tab-pane fade show active" id="upcoming" role="tabpanel">
+        @if (!upcomingBookings.Any())
+        {
+            <div class="alert alert-info">You have no upcoming bookings.</div>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var item in upcomingBookings)
+                {
+                    var booking = item.Booking;
+
+                    string status;
+                    string statusClass;
+
+                    if (booking.IsCancelled)
+                    {
+                        status = "Cancelled";
+                        statusClass = "text-danger fw-bold";
+                    }
+                    else if (booking.IsCompleted)
+                    {
+                        status = "Completed";
+                        statusClass = "text-success fw-bold";
+                    }
+                    else
+                    {
+                        status = "Upcoming";
+                        statusClass = "text-warning fw-bold";
+                    }
+
+                    <div class="col-md-6">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">@item.TutorName</h5>
+                                <p class="card-text mb-1"><strong>Email:</strong> @item.TutorEmail</p>
+                                <p class="card-text mb-1"><strong>Day:</strong> @booking.Day</p>
+                                <p class="card-text mb-1"><strong>Date of Session:</strong> @booking.BookingDate.ToLocalTime().ToString("dd/MM/yyyy")</p>
+                                <p class="card-text mb-1"><strong>Time:</strong> @booking.Hour:00 - @booking.EndHour:00</p>
+                                <p class="card-text mb-1"><strong>Type:</strong> @(booking.IsGroup ? "Group" : "One-on-One")</p>
+                                <p class="card-text mb-1"><strong>Amount:</strong> R @booking.PricePaid</p>
+                                <p class="card-text"><strong>Status:</strong> <span class="@statusClass">@status</span></p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Past Bookings -->
+    <div class="tab-pane fade" id="past" role="tabpanel">
+        @if (!pastBookings.Any())
+        {
+            <div class="alert alert-secondary">No past bookings yet.</div>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var item in pastBookings)
+                {
+                    var booking = item.Booking;
+                    string status = booking.IsCancelled ? "Cancelled" : "Completed";
+                    string statusClass = booking.IsCancelled ? "text-danger fw-bold" : "text-success fw-bold";
+
+                    <div class="col-md-6">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">@item.TutorName</h5>
+                                <p class="card-text mb-1"><strong>Email:</strong> @item.TutorEmail</p>
+                                <p class="card-text mb-1"><strong>Day:</strong> @booking.Day</p>
+                                <p class="card-text mb-1"><strong>Date of Session:</strong> @booking.BookingDate.ToLocalTime().ToString("dd/MM/yyyy")</p>
+                                <p class="card-text mb-1"><strong>Time:</strong> @booking.Hour:00 - @booking.EndHour:00</p>
+                                <p class="card-text mb-1"><strong>Type:</strong> @(booking.IsGroup ? "Group" : "One-on-One")</p>
+                                <p class="card-text mb-1"><strong>Price Paid:</strong> R @booking.PricePaid</p>
+                                <p class="card-text mb-2"><strong>Status:</strong> <span class="@statusClass">@status</span></p>
+
+                                @if (!booking.IsCancelled)
+                                {
+                                    <a asp-controller="Student" asp-action="WriteReview" asp-route-bookingId="@booking.BookingId" class="btn btn-primary btn-sm">Leave a Review</a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">N/A</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var triggerTabList = [].slice.call(document.querySelectorAll('#bookingTabs button'))
+        triggerTabList.forEach(function (triggerEl) {
+            var tabTrigger = new bootstrap.Tab(triggerEl)
+            triggerEl.addEventListener('click', function (event) {
+                event.preventDefault()
+                tabTrigger.show()
+            })
+        })
+    </script>
+}

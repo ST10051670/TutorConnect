@@ -1,0 +1,108 @@
+﻿@model TutorConnect.Models.Register
+@{
+    ViewData["Title"] = "Register Admin/Tutor";
+}
+
+<div class="d-flex justify-content-center align-items-start min-vh-100" style="padding-top: 80px;">
+    <div class="card shadow-lg p-4" style="width: 100%; max-width: 450px;">
+        <div class="card-body">
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+            }
+
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <li>@error.ErrorMessage</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <form asp-action="RegisterAdmin" method="post">
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Surname" class="form-label"></label>
+                    <input asp-for="Surname" class="form-control" />
+                    <span asp-validation-for="Surname" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" type="password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <!-- Role Dropdown -->
+                <div class="mb-3">
+                    <label asp-for="Role" class="form-label"></label>
+                    <select asp-for="Role" id="roleSelect" class="form-select">
+                        <option value="">-- Select Role --</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Tutor">Tutor</option>
+                    </select>
+                    <span asp-validation-for="Role" class="text-danger"></span>
+                </div>
+
+                <!-- Tutor Fields -->
+                <div class="mb-3" id="qualificationsDiv" style="display:none;">
+                    <label asp-for="Qualifications" class="form-label"></label>
+                    <input asp-for="Qualifications" class="form-control" />
+                    <span asp-validation-for="Qualifications" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3" id="expertiseDiv" style="display:none;">
+                    <label asp-for="Expertise" class="form-label"></label>
+                    <input asp-for="Expertise" class="form-control" />
+                    <span asp-validation-for="Expertise" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Register</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const roleSelect = document.getElementById("roleSelect");
+        const qualificationsDiv = document.getElementById("qualificationsDiv");
+        const expertiseDiv = document.getElementById("expertiseDiv");
+
+        function toggleTutorFields() {
+            if (roleSelect.value === "Tutor") {
+                qualificationsDiv.style.display = "block";
+                expertiseDiv.style.display = "block";
+            } else {
+                qualificationsDiv.style.display = "none";
+                expertiseDiv.style.display = "none";
+            }
+        }
+
+        toggleTutorFields();
+        roleSelect.addEventListener("change", toggleTutorFields);
+    </script>
+}

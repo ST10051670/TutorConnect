@@ -1,0 +1,129 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = TutorConnect
+build_property.RootNamespace = TutorConnect
+build_property.ProjectDir = E:\UNI\BCAD 2025\SEMESTER 2\WIL\Website\TutorConnect\TutorConnect\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = E:\UNI\BCAD 2025\SEMESTER 2\WIL\Website\TutorConnect\TutorConnect
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Admin/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Admin/Rates.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUmF0ZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Admin/RegisterAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUmVnaXN0ZXJBZG1pbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Admin/Users.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVXNlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Chat/Chat.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hhdFxDaGF0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Chat/StudentInbox.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hhdFxTdHVkZW50SW5ib3guY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Chat/TutorInbox.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hhdFxUdXRvckluYm94LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Student/Book.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxCb29rLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Student/CreateBooking.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxDcmVhdGVCb29raW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Student/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Student/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Student/MyBookings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxNeUJvb2tpbmdzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Student/MyProfile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxNeVByb2ZpbGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Student/WriteReview.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxXcml0ZVJldmlldy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Tutor/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHV0b3JcRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Tutor/MonthlyHours.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHV0b3JcTW9udGhseUhvdXJzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Tutor/MyBookings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHV0b3JcTXlCb29raW5ncy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Tutor/MyProfile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHV0b3JcTXlQcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Tutor/SetAvailability.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHV0b3JcU2V0QXZhaWxhYmlsaXR5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/UNI/BCAD 2025/SEMESTER 2/WIL/Website/TutorConnect/TutorConnect/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-sibkhyeqg9

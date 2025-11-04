@@ -1,0 +1,150 @@
+﻿@using System.Globalization
+@model TutorConnect.Models.Register
+@{
+    var tutorProfile = ViewBag.TutorProfile as TutorConnect.Models.TutorProfile;
+    var profileImage = !string.IsNullOrEmpty(tutorProfile?.ProfileImageBase64)
+                        ? $"data:image/png;base64,{tutorProfile.ProfileImageBase64}"
+                        : Url.Content("~/images/Generic_PlaceHolder.jpg");
+    var avgRating = ViewBag.AverageRating as double? ?? 0;
+    int fullStars = (int)Math.Floor(avgRating);
+    bool halfStar = (avgRating - fullStars) >= 0.5;
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">My Profile</h2>
+
+    <div class="row g-4">
+        <!-- Profile Image & Upload -->
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center p-3">
+                <img id="cropperImage" src="@profileImage"
+                     class="rounded-circle mb-3" style="width:200px; height:200px; object-fit:cover;" />
+
+                <input type="file" id="profileImageInput" accept="image/*" class="form-control mb-2" />
+                <button id="saveProfileImage" class="btn btn-primary w-100">Save</button>
+            </div>
+        </div>
+
+        <!-- Personal Info, Availability, Description, Rating -->
+        <div class="col-md-8">
+            <div class="card shadow-sm p-4">
+                <!-- Personal Info -->
+                <h5 class="card-title mb-3 text-primary">Personal Information</h5>
+                <p><strong>Name:</strong> @Model.Name</p>
+                <p><strong>Surname:</strong> @Model.Surname</p>
+                <p><strong>Email:</strong> @Model.Email</p>
+                <p><strong>Phone:</strong> @Model.PhoneNumber</p>
+                <p><strong>Qualifications:</strong> @Model.Qualifications</p>
+                <p><strong>Expertise:</strong> @Model.Expertise</p>
+
+                <hr />
+
+                <!-- Availability -->
+                <h5 class="card-title mb-2 text-primary">Availability</h5>
+                <p>@(tutorProfile.IsAvailable ? "Available" : "Unavailable")</p>
+
+                <form asp-action="ToggleAvailability" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-warning me-2">Toggle Availability</button>
+                </form>
+                <a asp-controller="Tutor" asp-action="SetAvailability" class="btn btn-secondary">Set Times</a>
+
+                <hr />
+
+                <!-- Description -->
+                <h5 class="card-title mb-2 text-primary">Description</h5>
+                <p>@tutorProfile.Description</p>
+                <form asp-action="UpdateDescription" method="post">
+                    <textarea name="description" class="form-control mb-2">@tutorProfile.Description</textarea>
+                    <button type="submit" class="btn btn-success">Update Description</button>
+                </form>
+
+                <hr />
+
+                <!-- Rating -->
+                <h5 class="card-title mb-2 text-primary">Rating</h5>
+                <div class="rating mb-3">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= fullStars)
+                        {
+                            <span class="star filled">&#9733;</span>
+                        }
+                        else if (i == fullStars + 1 && halfStar)
+                        {
+                            <span class="star filled">&#9733;</span>
+                        }
+                        else
+                        {
+                            <span class="star">&#9734;</span>
+                        }
+                    }
+                    <span> (@avgRating.ToString("0.0"))</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+<script>
+    let cropper;
+
+    document.getElementById('profileImageInput').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (event) {
+            const img = document.getElementById('cropperImage');
+            img.src = event.target.result;
+
+            if (cropper) cropper.destroy();
+            cropper = new Cropper(img, {
+                aspectRatio: 1,
+                viewMode: 1,
+                autoCropArea: 1,
+                minCropBoxWidth: 200,
+                minCropBoxHeight: 200
+            });
+        };
+        reader.readAsDataURL(file);
+    });
+
+    document.getElementById('saveProfileImage').addEventListener('click', function () {
+        if (!cropper) return;
+
+        const canvas = cropper.getCroppedCanvas({
+            width: 600,
+            height: 600
+        });
+
+        const base64Image = canvas.toDataURL('image/png');
+
+        $.ajax({
+            url: '@Url.Action("UploadProfileImage", "Tutor")',
+            type: 'POST',
+            data: { CroppedImageBase64: base64Image },
+            success: function () {
+                $('.navbar-avatar').attr('src', base64Image);
+                alert('Profile image updated!');
+            },
+            error: function () {
+                alert('Failed to update profile image.');
+            }
+        });
+    });
+</script>
+
+<style>
+    .rating {
+        font-size: 24px;
+        color: #FFD700;
+        margin-top: 5px;
+    }
+
+        .rating .star {
+            margin-right: 5px;
+        }
+</style>

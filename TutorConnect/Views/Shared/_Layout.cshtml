@@ -1,0 +1,254 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TutorConnect</title>
+    <link href="~/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+
+        #notificationMenu {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            cursor: pointer;
+        }
+
+            .notification-item:hover {
+                background-color: #f1f1f1;
+            }
+
+    
+        .navbar-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            image-rendering: auto;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">TutorConnect</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+
+                        @* Tutor menu *@
+                        @if (HttpContextAccessor.HttpContext.Session.GetString("UserRole") == "Tutor")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Tutor" asp-action="Dashboard">Dashboard</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Chat" asp-action="TutorInbox">Inbox</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Tutor" asp-action="MyBookings">Bookings</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Tutor" asp-action="MonthlyHours">Hours</a>
+                            </li>
+                        }
+                        @* Student menu *@
+                        @if (HttpContextAccessor.HttpContext.Session.GetString("UserRole") == "Student")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Student" asp-action="Dashboard">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Student" asp-action="Book">Book</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Chat" asp-action="StudentInbox">Inbox</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Student" asp-action="MyBookings">Bookings</a>
+                            </li>
+                        }
+                        @* Admin menu *@
+                        @if (HttpContextAccessor.HttpContext.Session.GetString("UserRole") == "Admin")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="RegisterAdmin">Register</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Users">Users</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Rates">Rates</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        @if (string.IsNullOrEmpty(HttpContextAccessor.HttpContext.Session.GetString("UserEmail")))
+                        {
+      
+                        }
+                        else
+                        {
+                            @* Notification Bell *@
+                            <li class="nav-item dropdown me-3">
+                                <a class="nav-link position-relative" href="#" id="notificationDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-bell fs-4"></i>
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationCount" style="display:none;">
+                                        0
+                                    </span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end p-2" aria-labelledby="notificationDropdown" style="min-width: 300px;" id="notificationMenu">
+                                    <li class="text-center text-muted">No notifications</li>
+                                </ul>
+                            </li>
+
+                            @* Profile Picture Dropdown *@
+                            <li class="nav-item dropdown">
+                                @{
+                                    string? profileImage = ViewBag.ProfileImage as string ?? "~/images/Generic_PlaceHolder.jpg";
+                                }
+                                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <img src="@ViewBag.ProfileImage" alt="Profile" class="navbar-avatar" />
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                                    <li>
+                                        @if (HttpContextAccessor.HttpContext.Session.GetString("UserRole") == "Tutor")
+                                        {
+                                            <a class="dropdown-item" asp-area="" asp-controller="Tutor" asp-action="MyProfile">My Profile</a>
+                                        }
+                                        else if (HttpContextAccessor.HttpContext.Session.GetString("UserRole") == "Student")
+                                        {
+                                            <a class="dropdown-item" asp-area="" asp-controller="Student" asp-action="MyProfile">My Profile</a>
+                                        }
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                                            <button type="submit" class="dropdown-item">Logout</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="flex-grow-1 container pb-3">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top footer text-muted mt-auto">
+        <div class="container">
+            &copy; 2025 - TutorConnect
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        $(document).ready(function () {
+
+            async function loadNotifications() {
+                try {
+                    const response = await $.get('/Notification/GetNotifications');
+                    const menu = $('#notificationMenu');
+                    const count = $('#notificationCount');
+
+                    menu.empty();
+
+                    if (!response || response.length === 0) {
+                        menu.append('<li class="text-center text-muted">No notifications</li>');
+                        count.text('0').hide();
+                        return;
+                    }
+
+                    response.forEach(n => {
+                        menu.append(`
+                            <li class="dropdown-item notification-item d-flex justify-content-between align-items-start" data-id="${n.id}">
+                                <div class="notification-text">
+                                    <strong>${n.userEmail}</strong>: ${n.message}<br>
+                                    <small class="text-muted">${n.createdAt}</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger delete-notification" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </li>
+                        `);
+                    });
+
+                    // Show badge count
+                    count.text(response.length).show();
+                } catch (err) {
+                    console.error('Error loading notifications:', err);
+                }
+            }
+
+            // Load notifications when dropdown opens
+            $('#notificationDropdown').on('show.bs.dropdown', function () {
+                loadNotifications();
+                $('#notificationCount').hide(); // Hide badge immediately
+            });
+
+            // Mark notification as read (except delete button)
+            $(document).on('click', '.notification-item', function (e) {
+                if ($(e.target).closest('.delete-notification').length) return;
+                const id = $(this).data('id');
+                $.post('/Notification/MarkAsRead', { id: id }, function () {
+                    loadNotifications();
+                });
+            });
+
+            // Delete notification
+            $(document).on('click', '.delete-notification', function (e) {
+                e.stopPropagation(); // Prevent triggering the read click
+                e.preventDefault();  // Prevent dropdown from closing
+                const li = $(this).closest('.notification-item');
+                const id = li.data('id');
+
+                if (!id) return;
+
+                $.post('/Notification/Delete', { id: id }, function (res) {
+                    li.remove(); // Remove from UI
+                    const remainingCount = $('#notificationMenu .notification-item').length;
+                    $('#notificationCount').text(remainingCount).toggle(remainingCount > 0);
+
+                    if (remainingCount === 0) {
+                        $('#notificationMenu').html('<li class="text-center text-muted">No notifications</li>');
+                    }
+                }).fail(function (err) {
+                    console.error('Error deleting notification:', err);
+                    alert('Failed to delete notification.');
+                });
+            });
+
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

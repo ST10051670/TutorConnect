@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\UNI\\BCAD 2025\\SEMESTER 2\\WIL\\Website\\TutorConnect\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C60481DF-4D67-4A1A-8179-A4B6970E6BA2}|TutorConnect\\TutorConnect.csproj|e:\\uni\\bcad 2025\\semester 2\\wil\\website\\tutorconnect\\tutorconnect\\models\\admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C60481DF-4D67-4A1A-8179-A4B6970E6BA2}|TutorConnect\\TutorConnect.csproj|solutionrelative:tutorconnect\\models\\admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Admin.cs",
+              "DocumentMoniker": "E:\\UNI\\BCAD 2025\\SEMESTER 2\\WIL\\Website\\TutorConnect\\TutorConnect\\Models\\Admin.cs",
+              "RelativeDocumentMoniker": "TutorConnect\\Models\\Admin.cs",
+              "ToolTip": "E:\\UNI\\BCAD 2025\\SEMESTER 2\\WIL\\Website\\TutorConnect\\TutorConnect\\Models\\Admin.cs",
+              "RelativeToolTip": "TutorConnect\\Models\\Admin.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAowCQAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T15:57:09.464Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

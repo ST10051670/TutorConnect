@@ -1,0 +1,251 @@
+﻿@model Dictionary<string, List<TutorConnect.Models.TimeSlot>>
+
+@{
+    ViewData["Title"] = "Set Availability";
+    var hours = Enumerable.Range(8, 10); // 8am to 5pm
+    var orderedDays = new[] { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
+}
+
+<h2 class="page-title">Set Your Weekly Availability</h2>
+<p class="page-subtitle">Select your available hours and mark group sessions. Prices are read-only from Firestore.</p>
+
+<form asp-action="SetAvailability" method="post" class="availability-form">
+
+    <div class="form-actions">
+        <button type="submit" class="btn-submit">Save Availability</button>
+    </div>
+
+    @if (ViewBag.Message != null)
+    {
+        <p class="success-message">@ViewBag.Message</p>
+    }
+
+    <br /><br />
+
+    <div class="availability-container">
+        @foreach (var day in orderedDays)
+        {
+            if (!Model.ContainsKey(day)) continue;
+
+            <div class="day-card">
+                <h4>@day</h4>
+                <div class="time-slots-horizontal">
+                    @for (int i = 0; i < hours.Count(); i++)
+                    {
+                        int hour = hours.ElementAt(i);
+                        var slot = Model[day].FirstOrDefault(s => s.Hour == hour) ?? new TutorConnect.Models.TimeSlot { Hour = hour };
+
+                        <div class="time-slot @(slot.IsAvailable ? (slot.IsGroup ? "group" : "oneonone") : "unavailable")">
+                            <input type="hidden" name="[@day][@i].Hour" value="@hour" />
+
+                            <span class="slot-time">@hour:00 - @(hour + 1):00</span>
+
+                            <!-- Availability checkbox -->
+                            <label class="toggle">
+                                <input type="checkbox" name="[@day][@i].IsAvailable" value="true"
+                                       @(slot.IsAvailable && !slot.IsGroup ? "checked" : "") />
+                                <input type="hidden" name="[@day][@i].IsAvailable" value="false" />
+                                <span>Available</span>
+                            </label>
+
+                            <!-- Group session checkbox -->
+                            <label class="toggle-group">
+                                <input type="checkbox" name="[@day][@i].IsGroup" value="true"
+                                       @(slot.IsGroup ? "checked" : "") />
+                                <span>Group Session</span>
+                            </label>
+
+                            <div class="slot-inputs">
+                                <div class="input-block">
+                                    <label>Group Price / Hour (R)</label>
+                                    <span class="input-medium group-price-display">
+                                        @(slot.GroupPricePerHour > 0 ? slot.GroupPricePerHour : ViewBag.GroupHourlyRate ?? 100)
+                                    </span>
+                                </div>
+
+                                <div class="input-block">
+                                    <label>One-on-One Price / Hour (R)</label>
+                                    <span class="input-medium oneonone-price-display">
+                                        @(slot.OneOnOnePricePerHour > 0 ? slot.OneOnOnePricePerHour : ViewBag.OneOnOneHourlyRate ?? 600)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</form>
+
+<style>
+    .page-title {
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+
+    .page-subtitle {
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+    .availability-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .day-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        padding: 15px;
+    }
+
+        .day-card h4 {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+    .time-slots-horizontal {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .time-slot {
+        flex: 0 0 220px;
+        border-radius: 8px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        transition: 0.2s;
+    }
+
+        .time-slot.oneonone {
+            background: #e6f0ff;
+        }
+
+        .time-slot.group {
+            background: #e6ffe6;
+        }
+
+        .time-slot.unavailable {
+            background: #ffe6e6;
+            opacity: 0.9;
+        }
+
+    .slot-time {
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .slot-inputs {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .input-block {
+        display: flex;
+        flex-direction: column;
+    }
+
+        .input-block label {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+    .toggle, .toggle-group {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+    }
+
+        .toggle input, .toggle-group input {
+            display: none;
+        }
+
+        .toggle span {
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background: #f9f9f9;
+            transition: 0.2s;
+        }
+
+        .toggle-group span {
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background: #f9f9f9;
+            transition: 0.2s;
+        }
+
+        .toggle input:checked + span {
+            background: #007bff;
+            color: #fff;
+            border-color: #007bff;
+        }
+
+        .toggle-group input:checked + span {
+            background: #28a745;
+            color: #fff;
+            border-color: #28a745;
+        }
+
+    .input-medium {
+        width: 100px;
+        padding: 5px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    .btn-submit {
+        background: #007bff;
+        color: #fff;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+        .btn-submit:hover {
+            background: #0056b3;
+        }
+
+    .success-message {
+        color: #28a745;
+        margin-top: 15px;
+    }
+</style>
+
+<script>
+    document.querySelectorAll('.time-slot').forEach(slot => {
+        const availableCheckbox = slot.querySelector('input[name*=".IsAvailable"]');
+        const groupCheckbox = slot.querySelector('input[name*=".IsGroup"]');
+
+        function updateSlotUI() {
+            slot.classList.remove('oneonone','group','unavailable');
+            if(groupCheckbox.checked) slot.classList.add('group');
+            else if(availableCheckbox.checked) slot.classList.add('oneonone');
+            else slot.classList.add('unavailable');
+        }
+
+        availableCheckbox.addEventListener('change', () => {
+            if(availableCheckbox.checked) groupCheckbox.checked = false;
+            updateSlotUI();
+        });
+
+        groupCheckbox.addEventListener('change', () => {
+            if(groupCheckbox.checked) availableCheckbox.checked = false;
+            updateSlotUI();
+        });
+
+        // initialize UI on page load
+        updateSlotUI();
+    });
+</script>

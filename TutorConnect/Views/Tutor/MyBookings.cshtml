@@ -1,0 +1,67 @@
+﻿@model List<(TutorConnect.Models.Booking booking, TutorConnect.Models.Register student)>
+
+<h2>My Bookings</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Email</th>
+            <th>Day</th>
+            <th>Date</th>
+            <th>Start Hour</th>
+            <th>End Hour</th>
+            <th>Price Paid</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Where(b => !b.booking.IsCancelled))  @* Exclude cancelled bookings *@
+        {
+            <tr>
+                <td>@item.student?.Name @item.student?.Surname</td>
+                <td>@item.student?.Email</td>
+                <td>@item.booking.Day</td>
+                <td>@item.booking.BookingDate.ToLocalTime().ToString("dd/MM/yyyy")</td>
+                <td>@item.booking.Hour:00</td>
+                <td>@item.booking.EndHour:00</td>
+                <td>R @item.booking.PricePaid</td>
+                <td>
+                    @if (item.booking.LoggedAt != null)
+                    {
+                        <span class="text-success">Completed</span>
+                    }
+                    else
+                    {
+                        <span class="text-warning">Pending</span>
+                    }
+                </td>
+                <td>
+                    <!-- Mark Completed and Cancel buttons -->
+                    @if (item.booking.LoggedAt == null)
+                    {
+                        <form method="post" asp-controller="Tutor" asp-action="MarkSessionCompleted" style="display:inline">
+                            <input type="hidden" name="bookingId" value="@item.booking.BookingId" />
+                            <button type="submit" class="btn btn-success btn-sm">Mark Completed</button>
+                        </form>
+
+                        <form method="post" asp-controller="Tutor" asp-action="CancelSession" style="display:inline">
+                            <input type="hidden" name="bookingId" value="@item.booking.BookingId" />
+                            <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                        </form>
+                    }
+
+                    <!-- Chat button using SVG icon -->
+                    <form method="post" asp-controller="Chat" asp-action="StartChat" style="display:inline;">
+                        <input type="hidden" name="otherUserId" value="@item.student.UserId" />
+                        <button type="submit" title="Chat with student" style="border:none; background:none; padding:0;">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2462/2462719.png"
+                                 alt="Chat" style="width:28px; height:28px;" />
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
